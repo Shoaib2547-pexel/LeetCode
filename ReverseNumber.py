@@ -1,23 +1,35 @@
-class Solution:
-    def reverse(self, x) -> int:
-        rev = 0
-
-        # handle sign
-        if x < 0:
-            y = -x
+class Solution(object):
+    def reverse(self, x):
+        """
+        :type x: int
+        :rtype: int
+        """
+        reverse=0
+        if(x<0):
+            y=-x
         else:
-            y = x
+            y=x
+        while(y>0):
+             
+             lst_Digit=y%10
+             y=y/10
 
-        while y > 0:
-            last_digit = y % 10
-            y = y // 10
-            rev = rev * 10 + last_digit
+             reverse=(reverse*10)+lst_Digit
+       
+        if(-2**31<=reverse<=2**31-1):
+            if(x<0):
+                reverse=-reverse
+                return reverse
 
-        if x < 0:
-            rev = -rev
+            else:
+                return reverse
+        else:
+            return 0
+        
 
-        return rev
+        
 
+num=123
+S1=Solution()
+print(S1.reverse(num))
 
-S1 = Solution()
-print(S1.reverse(-123))
